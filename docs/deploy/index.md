@@ -22,7 +22,7 @@ The initial configuration is a starting point, not a capacity or availability gu
 
 !!! warning "Check the image profile before onboarding users"
 
-    Helm and Mini currently pin different MaaS and PriceTag image repositories. A shared product name does not make the images interchangeable. Standalone management and bulk-revocation compatibility work remains separate from core gateway health. Read [compatibility and evidence](../operate/compatibility.md) and qualify the exact image set before issuing credentials.
+    Helm and Mini pin different MaaS image repositories and can pin different PriceTag digests. A shared product name does not make the images interchangeable. Standalone management and bulk-revocation compatibility work remains separate from core gateway health. Read [compatibility and evidence](../operate/compatibility.md) and qualify the exact image set before issuing credentials.
 
 ## What this documentation verifies
 

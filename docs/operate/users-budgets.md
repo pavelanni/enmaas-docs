@@ -40,7 +40,7 @@ Transfer the new key securely, reload client environments and restart background
 sudo python3 scripts/pricetag/maas-key list --subject carol
 ```
 
-The dashboard can also show users, budgets and key status. Names/navigation differ between the published image and source candidates. Do not assume a personal API-keys feature described by a newer source revision is in an older published image. A revoked key record is not the same as a deleted record, and revocation alone is not necessarily account deactivation or browser-session termination.
+The dashboard can also show users, budgets and key status. At Mini `ad35641` the published image gives users **My usage → API keys** (`/account?tab=keys`) and managers **My team**, scoped to their reports. Installations from older published images show only **My keys** at `/management`; the installer does not upgrade them in place. A revoked key record is not the same as a deleted record. Revocation stops inference with that key (HTTP 401) but does not end an existing dashboard session; suspend the account to block both. Usage history belongs to the identity, so it remains after keys are revoked and reissued.
 
 ## OpenShift management API
 
@@ -85,4 +85,4 @@ The last file contains a one-time credential. Distribute it securely, then retai
 
 For a partner-managed UUID, [CLI deactivation](../use/cli.md#partner-user-administration) requires the dedicated user-management service credential. Verify inactive state and successful revocation of every tracked key. Do not interpret a partially applied response or pending revocation as completed offboarding.
 
-Direct `enmaas keys create` calls bypass managed tracking and need explicit key-ID revocation. At the documented CLI baseline, optional bulk-created keys also have the old ownership behavior; [PR #3](https://github.com/redhat-et/enmaas-cli/pull/3) proposes the correction. Bulk revocation additionally depends on the selected MaaS implementation. Test account, key, session and team/manager scope separately before relying on the workflow for access removal.
+Direct `enmaas keys create` calls bypass managed tracking and need explicit key-ID revocation. At the documented CLI baseline, optional bulk-created keys also have the old ownership behavior; [PR #3](https://github.com/redhat-et/enmaas-cli/pull/3) merged the correction after that baseline. Bulk revocation additionally depends on the selected MaaS implementation. Test account, key, session and team/manager scope separately before relying on the workflow for access removal.

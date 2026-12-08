@@ -12,7 +12,7 @@ Use the chart's path allowlist. Inference routes, dashboard paths and management
 
 The published single-server profile exposes HTTPS on port `8443`; cloud and host firewall rules should restrict SSH and HTTPS to approved callers. Private Podman networks and host-loopback management listeners must not be opened through cloud security groups or a catch-all reverse proxy.
 
-The default private CA lives at `/etc/praxis-pricetag/ca.pem`. Transfer that public certificate through a trusted channel, then configure clients to trust it:
+Inside the host, PriceTag reaches MaaS over a separate private HTTPS listener whose bundle you supply with `--maas-tls-bundle`; clients never use it. The default private CA for the public listener lives at `/etc/praxis-pricetag/ca.pem`. Transfer that public certificate through a trusted channel, then configure clients to trust it:
 
 ```bash
 export ENMAAS_CA_FILE="$HOME/.config/enmaas/ca.pem"
@@ -28,4 +28,4 @@ Mini's `--tls-bundle /root/gateway-tls` expects a root-owned directory containin
 
 ### Identity-provider sign-in
 
-Optional OIDC is a separate browser-authentication feature with an image-revision prerequisite. It neither provisions an identity provider nor creates an inference key automatically. The default published image described by the Mini guide predates that support. Follow the [source's external-auth guide](https://github.com/redhat-et/enmaas-mini/blob/ef48c9b83dce8ab82357ed85de532b86788aeab3/docs/quickstarts/remote-gateway-pricetag/external-auth.md) only with a separately qualified compatible image.
+Optional OIDC is a separate browser-authentication feature with an image-revision prerequisite. It neither provisions an identity provider nor creates an inference key automatically. The default published image described by the Mini guide predates that support. Follow the [source's external-auth guide](https://github.com/redhat-et/enmaas-mini/blob/ad356416fc127181139854c35070786818f05a4a/docs/quickstarts/remote-gateway-pricetag/external-auth.md) only with a separately qualified compatible image.

@@ -28,7 +28,7 @@ Test `/v1/messages`, `/v1/chat/completions` and `/v1/responses` separately if yo
 | Repository | Offline / local checks | Live checks |
 | --- | --- | --- |
 | Helm | `make lint template-all` validates chart values and route/runtime contracts. | `helm test` checks selected in-cluster endpoints; add external inference/accounting/lifecycle tests. |
-| Mini | `python3 tests/mocked-provider.py --suite offline --engine podman` runs static and fixture checks with required tools installed. | See its [PriceTag validation guide](https://github.com/redhat-et/enmaas-mini/blob/ef48c9b83dce8ab82357ed85de532b86788aeab3/docs/testing/pricetag.md) for image/runtime and quota scenarios. |
+| Mini | `python3 tests/mocked-provider.py --suite offline --engine podman` runs static and fixture checks with required tools installed. | See its [PriceTag validation guide](https://github.com/redhat-et/enmaas-mini/blob/ad356416fc127181139854c35070786818f05a4a/docs/testing/pricetag.md) for image/runtime and quota scenarios. |
 | EnMaaS CLI | `make test-all` and `go vet ./...`; functional-tag offline tests use an explicit compiled `ENMAAS_BIN`. | Live OpenShift tests require the approved context/server/namespace and explicit mutation opt-in; see its [testing guide](https://github.com/redhat-et/enmaas-cli/blob/488e3115ef16cda777a805227c2baaa155fec703/docs/testing.md). |
 
 The [CLI guide](../use/cli.md) explains which commands are safe reads and which require administrator or service credentials. A policy-decision request can write an audit record even if its name sounds read-only.
